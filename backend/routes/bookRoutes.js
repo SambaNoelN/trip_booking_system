@@ -5,7 +5,7 @@ const router = express.Router();
 
 const {
     createBooking
-} = require("../controllers/bookingController");
+} = require("../controllers/bookController");
 
 // POST /api/bookings
 router.post("/", createBooking);

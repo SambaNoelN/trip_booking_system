@@ -3,7 +3,7 @@
 // 1. APPLICATION CONFIGURATION
 // ===================================
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "/api";
 
 // ===================================
 // 2. DOM ELEMENTS
@@ -216,6 +216,16 @@ function selectTrip(tripId) {
         : "";
 
 }
+
+tripSelect.addEventListener("change", () => {
+    const selectedTrip = allTrips.find(
+        trip => trip.id === Number(tripSelect.value)
+    );
+
+    seatsInput.max = selectedTrip
+        ? selectedTrip.available_seats
+        : "";
+});
 
 
 
