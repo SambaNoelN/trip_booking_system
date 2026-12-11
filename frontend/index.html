@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Find and book comfortable trips with TripGo.">
+
+    <title>TripGo | Book Your Next Trip</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#" class="logo">TripGo</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trips">Available Trips</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-label">TRAVEL WITH COMFORT</p>
+
+                <h1>Discover Your Next Destination</h1>
+
+                <p>
+                    Find affordable trips and reserve
+                    your seats with ease.
+                </p>
+
+                <a href="#trips" class="btn">
+                    Explore Trips
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="container">
+
+                <h2>Find Your Trip</h2>
+
+                <form id="search-form">
+
+                    <label for="destination-search">
+                        Search by destination
+                    </label>
+
+                    <div class="search-controls">
+
+                        <input
+                            type="search"
+                            id="destination-search"
+                            placeholder="Enter destination..."
+                        >
+
+                        <button type="submit">
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Trips Section -->
+        <section class="trips-section" id="trips">
+
+            <div class="container">
+
+                <h2>Available Trips</h2>
+
+                <p>
+                    Choose your preferred destination.
+                </p>
+
+                <p
+                    id="trip-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Loading trips...
+                </p>
+
+                <div
+                    id="trips-container"
+                    class="trips-grid"
+                    aria-label="Available trips"
+                >
+                    <!-- JavaScript will display trips here -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Booking Section -->
+        <section class="booking-section" id="booking">
+
+            <div class="container">
+
+                <h2>Book Your Trip</h2>
+
+                <p>
+                    Complete the form to reserve your seats.
+                </p>
+
+                <form id="booking-form">
+
+                    <div class="form-group">
+
+                        <label for="trip-id">
+                            Selected Trip
+                        </label>
+
+                        <select id="trip-id" name="trip_id" required>
+
+                            <option value="">
+                                Select a trip
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="customer-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="customer_name"
+                            minlength="2"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="customer-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="customer-email"
+                            name="customer_email"
+                            maxlength="150"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="seats">
+                            Number of Seats
+                        </label>
+
+                        <input
+                            type="number"
+                            id="seats"
+                            name="seats"
+                            min="1"
+                            step="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" id="booking-submit">
+                        Confirm Booking
+                    </button>
+
+                    <p
+                        id="booking-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 TripGo.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

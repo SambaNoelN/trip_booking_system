@@ -7,6 +7,7 @@ const app = express();
 
 
 const tripRoutes = require("./routes/tripRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 
 
 app.use(cors());
@@ -43,6 +44,7 @@ app.get("/api/health/db", async (req, res) => {
 
 
 app.use("/api/trips", tripRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 
 const PORT = process.env.PORT || 3000;
