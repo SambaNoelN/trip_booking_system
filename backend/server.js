@@ -3,33 +3,36 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-const pool = require("./config/database");
-
 const app = express();
+
+
+const tripRoutes = require("./routes/tripRoutes");
+
 
 app.use(cors());
 app.use(express.json());
 
-// API welcome route
+
 app.get("/", (req, res) => {
-    res.json({
+    res.status(200).json({
         message: "Trip Booking System API is running!"
     });
 });
 
-// Database connection test
+
+const pool = require("./config/database");
+
 app.get("/api/health/db", async (req, res) => {
     try {
-        const [rows] = await pool.query("SELECT 1 AS result");
+        await pool.query("SELECT 1");
 
         res.status(200).json({
             success: true,
-            message: "MySQL database connected successfully!",
-            database: rows[0].result
+            message: "MySQL database connected successfully!"
         });
 
     } catch (error) {
-        console.error("Database error:", error.message);
+        console.error(error.message);
 
         res.status(500).json({
             success: false,
@@ -37,6 +40,10 @@ app.get("/api/health/db", async (req, res) => {
         });
     }
 });
+
+
+app.use("/api/trips", tripRoutes);
+
 
 const PORT = process.env.PORT || 3000;
 
